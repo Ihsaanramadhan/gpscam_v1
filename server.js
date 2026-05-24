@@ -1,11 +1,9 @@
-const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const http = require('http');
 
 const PORT = 8083;
-const HTTPS_PORT = 8443;
 
 const mime = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript',
@@ -28,16 +26,6 @@ function handler(req, res) {
 http.createServer(handler).listen(PORT, '0.0.0.0', () => {
   console.log(`HTTP  server running at http://0.0.0.0:${PORT}`);
   printLAN(PORT, 'http');
-});
-
-const sslOpts = {
-  key: fs.readFileSync(path.join(__dirname, 'ssl', 'key.pem')),
-  cert: fs.readFileSync(path.join(__dirname, 'ssl', 'cert.pem'))
-};
-
-https.createServer(sslOpts, handler).listen(HTTPS_PORT, '0.0.0.0', () => {
-  console.log(`HTTPS server running at https://0.0.0.0:${HTTPS_PORT}`);
-  printLAN(HTTPS_PORT, 'https');
 });
 
 function printLAN(port, proto) {
