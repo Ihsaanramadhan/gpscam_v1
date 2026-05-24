@@ -1,0 +1,9 @@
+{
+  "name": "gpscam",
+  "version": "1.0.0",
+  "description": "GPS Map Camera - stamp photos with GPS coordinates, map, and timestamp",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
